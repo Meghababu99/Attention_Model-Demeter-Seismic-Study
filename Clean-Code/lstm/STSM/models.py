@@ -92,7 +92,6 @@ class RecurrentAutoencoder(nn.Module):
         decoded = self.decoder(z, x.size(1))
         return (decoded, weights) if return_attention else decoded
 
-    def load_state_dict(self, state_dict, strict=True, **kwargs):
-        """Also accepts checkpoints of the original LSTM models (layer name 'lstm' instead of 'rnn')."""
-        state_dict = {k.replace(".lstm.", ".rnn."): v for k, v in state_dict.items()}
-        return super().load_state_dict(state_dict, strict=strict, **kwargs)
+    # def load_state_dict(self, state_dict, strict=True, **kwargs):
+    #     state_dict = {k.replace(".lstm.", ".rnn."): v for k, v in state_dict.items()}
+    #     return super().load_state_dict(state_dict, strict=strict, **kwargs)
